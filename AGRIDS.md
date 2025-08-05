@@ -77,13 +77,15 @@ To sa,ve enter a unique vineyard ID and click save to store in AGRIDS.
 ![341366844-63dc7bdf-7751-49d5-acc9-b6929b7d0d71](https://github.com/LCAS/AGRIDS/assets/6209386/8b8b45f3-9a3e-4614-8117-703f8f896a0d)
 
 ### Visualise Data
-Data stored in AGRIDS can be visualised on the map, and data layers can be shown and hidden by clicking the checkboxes.
+Data stored in AGRIDS can be visualised on the map, and data layers can be shown and hidden by clicking the checkboxes in the menu (click the green menu button on the top left of the page to show and hide the menu).
+
+The vineyard to visualise can be selected from the dropdown box.
 
 Properties of the features can be shown by clicking on the feature in the map.
 
 Data computed for the whole vineyard and for each block are tabulated below the map.
 
-![341367375-d3f5942e-069f-4320-94e6-86dd0e92466c](https://github.com/LCAS/AGRIDS/assets/6209386/4eb1d1ea-9b3d-4008-8e1e-259559fef0c2)
+<img width="376" height="694" alt="image" src="https://github.com/user-attachments/assets/16ad1b26-a900-41b2-b71a-255ff5331aa1" />
 
 ### Export Data
 Data stored in AGRIDS can be exported in different formats.
