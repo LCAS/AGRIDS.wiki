@@ -94,4 +94,4 @@ The computed vineyard and block data can be exported as a PDF report.
 
 Navigation and topological maps can be exported as specific robotic formats and as a KML file.
 
-![341367845-2a74c98a-12cd-4524-9dfb-fa823dab1f03](https://github.com/LCAS/AGRIDS/assets/6209386/98bf7427-6ff8-47c2-9c53-e9df9a96242d)
+<img width="264" height="148" alt="image" src="https://github.com/user-attachments/assets/e4437d27-6a06-4ad2-afaa-eba97671b2e7" />
