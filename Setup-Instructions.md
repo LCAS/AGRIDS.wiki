@@ -1,6 +1,3 @@
-# Agricultural Robotics Integrated Data Storage (AGRIDS)
-
-## Setup
 AGRIDS runs in a Docker container.
 
 ### 1. Install Docker
