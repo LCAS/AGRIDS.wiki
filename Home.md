@@ -3,10 +3,10 @@ Agricultural Robotics Integrated Data Storage.
 
 ## Wiki Pages
 * [Setup Instructions](https://github.com/LCAS/AGRIDS/wiki/Setup-Instructions)
-* [AGRIDS API, Entities and Attributes](https://github.com/LCAS/AGRIDS/wiki/VISTA-API,-Entities-and-Attributes)
-* [AGRIDS Web Application‐ Visualise Data](https://github.com/LCAS/AGRIDS/wiki/AGRIDS-Web-Application%E2%80%90-Visualise-Data)
-* [AGRIDS Web Application ‐ Create and Import Map Data](https://github.com/LCAS/AGRIDS/wiki/AGRIDS-Web-Application-%E2%80%90-Create-and-Import-Map-Data)
-* [AGRIDS Web Application ‐ Admin](https://github.com/LCAS/AGRIDS/wiki/AGRIDS-Web-Application-%E2%80%90-Admin)
+* [API, Entities and Attributes](https://github.com/LCAS/AGRIDS/wiki/API,-Entities-and-Attributes)
+* [Web Application‐ Visualise Data](https://github.com/LCAS/AGRIDS/wiki/Web-Application%E2%80%90-Visualise-Data)
+* [Web Application ‐ Create and Import Map Data](https://github.com/LCAS/AGRIDS/wiki/Web-Application-%E2%80%90-Create-and-Import-Map-Data)
+* [Web Application ‐ Admin](https://github.com/LCAS/AGRIDS/wiki/Web-Application-%E2%80%90-Admin)
 
 ## Videos
 [AGRIDS Demo Video](https://www.youtube.com/watch?v=8N8bEK5EBhI)
