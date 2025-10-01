@@ -5,7 +5,7 @@ VISTA uses Fireware Orion for data storage.
 
 [VISTA Fiware API](https://app.swaggerhub.com/apis-docs/VISTA_LCAS/fiware-ngsi_v_2_specification/1.0#/)
 
-[VISTA Fiware API JSON](documents/vista-fiwire-ngsiv2-openapi.json)
+[VISTA Fiware API JSON](https://github.com/LCAS/AGRIDS/blob/main/documents/agrids-fiwire-ngsiv2-openapi.json)
 
 Note that by default the max number of entities returned by Orion is 20 to increase this use the query `limit=<number>` e.g. `limit=1000`, the max number is 1000.
 
