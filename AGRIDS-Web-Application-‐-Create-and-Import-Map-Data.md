@@ -1,8 +1,14 @@
-## Web Application
-The web application serves as the interface for importing, storing, visualising, and exporting data to and from AGRIDS.
+### Create a Map
+
+To create a new vineyard map from scratch, under the create menu click create map. Here polygons, lines and points cna be drawn on a map to represent the vineyard features. Click the Edit Properoies / Edit Geometries button to switch between editing the shapes or editing the properties of the shapes.
+
+### Edit Map
+To edit a map already stored in the database, under the create menu click create map. Here the same as the creea map page the shapes can be edited. Click the Edit Properoies / Edit Geometries button to switch between editing the shapes or editing the properties of the shapes.
 
 ### Import Data
-Currently, data can be created and imported to AGRIDS in three ways.
+Data can be imported to AGRIDS in GeoJSON, Shapefile format, as outlined on the revent pages in the import menu.
+
+Data can also be imported as  CSV of vine rows in three ways.
 
 #### 1. Creating a vineyard map from scratch.
 Points, lines and polygons can be drawn on the map to represent blocks, vine rows and also other infrastructure such as buildings and storage tanks, using the buttons on the top right of the map.
@@ -60,24 +66,3 @@ To sa,ve enter a unique vineyard ID and click save to store in AGRIDS.
 
 ![341366844-63dc7bdf-7751-49d5-acc9-b6929b7d0d71](https://github.com/LCAS/AGRIDS/assets/6209386/8b8b45f3-9a3e-4614-8117-703f8f896a0d)
 
-### Visualise Data
-Data stored in AGRIDS can be visualised on the map, and data layers can be shown and hidden by clicking the checkboxes in the menu (click the green menu button on the top left of the page to show and hide the menu).
-
-The vineyard to visualise can be selected from the dropdown box.
-
-Properties of the features can be shown by clicking on the feature in the map.
-
-Data computed for the whole vineyard and for each block are tabulated below the map.
-
-<img width="376" height="694" alt="image" src="https://github.com/user-attachments/assets/16ad1b26-a900-41b2-b71a-255ff5331aa1" />
-
-### Export Data
-Data stored in AGRIDS can be exported in different formats.
-
-A GeoJSON file is created depending on the data layers selected by the checkboxes, and the selected features and their properties are then explored.
-
-The computed vineyard and block data can be exported as a PDF report.
-
-Navigation and topological maps can be exported as specific robotic formats and as a KML file.
-
-<img width="264" height="148" alt="image" src="https://github.com/user-attachments/assets/e4437d27-6a06-4ad2-afaa-eba97671b2e7" />
