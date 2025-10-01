@@ -1,5 +1,5 @@
 ## Web Application
-The web app is the interface to import, store, visualise and export data to and from AGRIDS.
+The web application serves as the interface for importing, storing, visualising, and exporting data to and from AGRIDS.
 
 ### Import Data
 Currently, data can be created and imported to AGRIDS in three ways.
