@@ -1,15 +1,13 @@
-# VISTA API, Entities and Attributes
-
 ## Fiware Orion API
-VISTA uses Fireware Orion for data storage.
+AGRIDS uses Fireware Orion for data storage.
 
-[VISTA Fiware API](https://app.swaggerhub.com/apis-docs/VISTA_LCAS/fiware-ngsi_v_2_specification/1.0#/)
+[AGRIDS Fiware API](https://app.swaggerhub.com/apis-docs/VISTA_LCAS/fiware-ngsi_v_2_specification/1.0#/)
 
-[VISTA Fiware API JSON](https://github.com/LCAS/AGRIDS/blob/main/documents/agrids-fiwire-ngsiv2-openapi.json)
+[AGRIDS Fiware API JSON](https://github.com/LCAS/AGRIDS/blob/main/documents/agrids-fiwire-ngsiv2-openapi.json)
 
 Note that by default the max number of entities returned by Orion is 20 to increase this use the query `limit=<number>` e.g. `limit=1000`, the max number is 1000.
 
-## VISTA API
+## AGRIDS API
 - To directly access data stored in Orion use an API key, admins can generate API keys from the `generate_key.html` page.
 - To access data stored in Orion use `https://vista.zrok.lcas.group/v2_secure/entities?api_key=<API_KEY>`
 - If you are running your own instance of AGRIDS use replece `vista.zrok.lcas.group` with `localhost` or the server name or IP address your instance is running on.
