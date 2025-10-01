@@ -460,6 +460,7 @@ Format
 ```
 
 ### Polygon
+A spatial area used to represent farm infrastructure or environmental features (e.g., buildings, wetlands) via a polygon geometry.
 
 ```
 "Building": [
@@ -495,6 +496,7 @@ Format
 ```
 
 ### Line
+A linear infrastructure element such as irrigation lines, drainage, or roads represented with line geometry.
 
 ```
 "Field feature": [
@@ -525,6 +527,7 @@ Format
 ```
 
 ### Point
+A single geospatial point representing specific items like sensors, buildings, or utility endpoints within the vineyard.
 
 ```
 "Building": [
