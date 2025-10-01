@@ -12,6 +12,7 @@ Note that by default the max number of entities returned by Orion is 20 to incre
 ## VISTA API
 - To directly access data stored in Orion use an API key, admins can generate API keys from the `generate_key.html` page.
 - To access data stored in Orion use `https://vista.zrok.lcas.group/v2_secure/entities?api_key=<API_KEY>`
+- If you are running your own instance of AGRIDS use replece `vista.zrok.lcas.group` with `localhost` or the server name or IP address your instance is running on.
 - To filter use the [Orion filtering options](https://fiware-orion.readthedocs.io/en/1.3.0/user/filtering/index.html), e.g. to return all vine rows where the vineyard ID is the Riseholme vineyard `http://vista.zrok.lcas.group/v2_secure/entities?type=VineRow&q=vineyard_id==riseholme&limit=1000&api_key=<API_KEY>`
 
 ### View Entities in Orion
@@ -101,6 +102,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ## Fiware Orion Entities
 
 ### Vineyard
+The top-level spatial entity representing a vineyard site with a name, owner, location, and overall geometry.
 
 ```
 "id": str(uuid.uuid4()),
@@ -131,6 +133,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ```
 
 ### Block
+A defined area within a vineyard containing one or more vine rows, with uniform properties like variety and spacing.
 
 ```
 "id": str(uuid.uuid4()),
@@ -197,6 +200,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ```
 
 ### Vine Row
+A linear segment within a block representing a row of vines, including structural and planting characteristics.
 
 ```
 "id": str(uuid.uuid4()),
@@ -279,6 +283,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ```
 
 ### Vine
+An individual vine plant located along a vine row, with attributes such as variety, yield, and precise geolocation.
 
 ```
 "id": str(uuid.uuid4()),
@@ -325,6 +330,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ```
 
 ### Polygon
+A spatial area used to represent farm infrastructure or environmental features (e.g., buildings, wetlands) via a polygon geometry.
 
 ```
 "id": str(uuid.uuid4()),
@@ -355,6 +361,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ```
 
 ### Line
+A linear infrastructure element such as irrigation lines, drainage, or roads represented with line geometry.
 
 ```
 "id": str(uuid.uuid4()),
@@ -385,6 +392,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 ```
 
 ### Point
+A single geospatial point representing specific items like sensors, buildings, or utility endpoints within the vineyard.
 
 ```
 "id": str(uuid.uuid4()),
@@ -417,6 +425,7 @@ Polygon, line and point are for other farm infrastructure such as buildings, dra
 Polygon, line and point are for other farm infrastructure such as buildings, drainage ditches and storage tanks.
 
 ### Photo
+A timestamped image linked to a specific vine, storing its URL and associated vineyard feature.
 
 ```
 "id": str(uuid.uuid4()),
