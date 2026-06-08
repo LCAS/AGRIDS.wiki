@@ -1,23 +1,58 @@
-### Create User Accounts
+# Web Application - Admin
 
-On the register user page, users can register their accounts.
-Users can assign a normal user or admin, a normal user can have the data they are about to access restricted, whereas admins can access all data and assign users who can access vineyard data.
+This page describes administration features present in this checkout and separates them from features that may exist only in a public hosted deployment.
 
-<img width="280" alt="Screenshot 2025-10-01 143650" src="https://github.com/user-attachments/assets/6d75fbb6-64c9-45c4-8e0d-53dd94a108c2" />
+## Local Admin Utility: Delete Entities
 
-### Admin Menu
+Route:
 
-Admins can assign users to vineyards, delete entities in the database, generate API keys and access the raw data that is stored in the database.
+```text
+/delete_entity
+```
 
-<img width="214" height="196" alt="Screenshot 2025-10-01 144041" src="https://github.com/user-attachments/assets/0056788f-caa6-4355-a9af-d29c82af4859" />
+## Public Deployment Admin Screens
 
-### Adding Users to Vineyards
+Some hosted AGRIDS deployments include user-registration and administration screens. The screenshots below show that public deployment interface, not routes provided by the local Flask-only checkout.
 
-Clcik the Users menu button. Admins can add and remove users to vineyards, if there are vineyards in the database.
+![Register user screen](https://github.com/user-attachments/assets/6d75fbb6-64c9-45c4-8e0d-53dd94a108c2)
 
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/78e68f1b-7674-437d-b990-d062fcb4d721" />
+![Admin menu](https://github.com/user-attachments/assets/0056788f-caa6-4355-a9af-d29c82af4859)
 
+![Assign users to vineyards](https://github.com/user-attachments/assets/78e68f1b-7674-437d-b990-d062fcb4d721)
 
+The local Flask app includes a delete-entity utility. It queries up to 1000 Orion entities, displays them in a dropdown, and deletes the selected entity from Orion.
 
+Use this route carefully:
 
+1. Open `/delete_entity`.
+2. Select the entity to remove.
+3. Check the displayed entity type, vineyard ID, user-defined ID, and name.
+4. Click `Delete`.
 
+Deletion is permanent for the current Orion database unless you have backups.
+
+## Public Deployment Features
+
+Some AGRIDS documentation and deployments refer to:
+
+- User registration.
+- Admin and normal-user roles.
+- Assigning users to vineyards.
+- API-key generation.
+- Secure Orion proxy URLs such as `/v2_secure/entities`.
+
+Those features are not implemented as local Flask routes in this checkout. Treat them as public deployment or wrapper-service features unless your deployment includes the additional authentication/API-key layer.
+
+If your deployment includes those features, document the deployment-specific URLs, role model, and API-key generation process alongside this page.
+
+## Local Data Access Without the Admin UI
+
+Administrators can inspect and manage local data directly through Orion:
+
+```bash
+curl "http://localhost:1026/v2/entities?limit=1000"
+curl "http://localhost:1026/v2/entities?type=Vineyard&limit=1000"
+curl -X DELETE "http://localhost:1026/v2/entities/<entity_id>"
+```
+
+Use `limit=1000` when checking large vineyards because Orion returns only 20 entities by default.

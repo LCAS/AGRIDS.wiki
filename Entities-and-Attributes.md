@@ -1,531 +1,200 @@
-The data model used in AGRIDS is a heiracy of a vineyards, with vineyard at the top, with, blocks, vine rows, vines, polygons, lines, points and photos.
-<img width="700"  alt="entities" src="https://github.com/user-attachments/assets/c1c52435-7a3f-4c42-8eb3-52b9d3ce1617" />
+# Entities and Attributes
 
-## Fiware Orion Entities Table
-| Vineyard               | Block                       | Vine Row                    | Vine                     | Polygon                 | Line                      | Point                    | Photo                   |
-|------------------------|-----------------------------|-----------------------------|--------------------------|-------------------------|---------------------------|--------------------------|-------------------------|
-| vineyard_id: String    | block_id: String            | vine_row_id: String         | vine_id: String          | polygon_id: String      | line_id: String           | point_id: String         | photo_id: String        |
-| name: String           | user_defined_id: String     | user_defined_id: String     | user_defined_id: String  | user_defined_id: String | user_defined_id: String   | user_defined_id: String  | user_defined_id: String |
-| owner: String          | vineyard_id: String         | vineyard_id: String         | vineyard_id: String      | vineyard_id: String     | vineyard_id: String       | vineyard_id: String      | vineyard_id: String     |
-| street_address: String | name: string                | block_id: String            | vine_row_id: String      | name: String            | name: String              | name: String             | vine_id: String         |
-| geom: geo:json Polygon | date_start: DateTime        | under_vine_width: Float     | grapes_number: Float     | category: String        | category: String          | category: String         | timestamp: DateTime     |
-|                        | date_end: DateTime          | vine_spacing: Float         | grapes_yield: Float      | class: String           | class: String             | class: String            | storage_url: String     |
-|                        | row_spacing_m: Float        | anchor_post_distance: Float | rootstock: String        | geom: geo:json Polygon  | geom: geo:json LineString | location: geo:json Point |                         |
-|                        | under_vine_width: Float     | post_spacing: Float         | variety: String          |                         |                           |                          |                         |
-|                        | anchor_post_distance: Float | pruning_style: String       | clone: String            |                         |                           |                          |                         |
-|                        | vine_spacing: Float         | clone: String               | location: geo:json Point |                         |                           |                          |                         |
-|                        | clone: String               | variety: String             |                          |                         |                           |                          |                         |
-|                        | variety: String             | rootstock: String           |                          |                         |                           |                          |                         |
-|                        | rootstock: String           | trellis_type: String        |                          |                         |                           |                          |                         |
-|                        | trellis_type: String        | geom: geo:json LineString   |                          |                         |                           |                          |                         |
-|                        | geom: geo:json Polygon      |                             |                          |                         |                           |                          |                         |
+AGRIDS stores vineyard map data as FIWARE Orion entities. The data model is hierarchical:
 
-Polygon, line and point are for other farm infrastructure such as buildings, drainage ditches and storage takes.
+![AGRIDS entity hierarchy](https://github.com/user-attachments/assets/c1c52435-7a3f-4c42-8eb3-52b9d3ce1617)
 
-## Fiware Orion Entities
-
-### Vineyard
-The top-level spatial entity representing a vineyard site with a name, owner, location, and overall geometry.
-
+```text
+Vineyard
+  BlockArea
+  Block
+    VineRow
+      Vine
+        Photo
+  point / line / polygon infrastructure
 ```
-"id": str(uuid.uuid4()),
-"type": "Vineyard",
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"name": {
-    "value": vineyard_name,
-    "type": "String"
-},
-"street_address": {
-    "value": street_address,
-    "type": "String"
-},
-"owner": {
-    "value": owner,
-    "type": "String"
-},
-"geom": {
+
+`Vineyard`, `Block`, `BlockArea`, `VineRow`, `Vine`, and `Photo` use capitalised type names. Infrastructure features use lowercase Orion types: `point`, `line`, and `polygon`.
+
+> [!IMPORTANT]
+> Keep `vineyard_id` consistent across related entities. It is the main key the web app uses to load, group, visualise, and export a vineyard.
+
+## Entity Summary
+
+| Entity type | Purpose | Key relationship |
+| --- | --- | --- |
+| `Vineyard` | Top-level vineyard/site record | `vineyard_id` |
+| `BlockArea` | Zone or management block area | `vineyard_id` |
+| `Block` | Variety or planting block | `vineyard_id` |
+| `VineRow` | Row line within a block | `vineyard_id`, `block_id` |
+| `Vine` | Individual vine point | `vineyard_id`, `vine_row_id` |
+| `Photo` | Image or sensor file reference | `vine_id`, `storage_url` |
+| `point` | Infrastructure point | `vineyard_id` |
+| `line` | Infrastructure line | `vineyard_id` |
+| `polygon` | Infrastructure polygon | `vineyard_id` |
+
+## Vineyard
+
+The top-level spatial entity for a vineyard site.
+
+Important attributes:
+
+- `vineyard_id`: user-facing vineyard identifier used by the web app.
+- `name`: vineyard name.
+- `street_address`: address or site description.
+- `owner`: owner or organisation.
+- `geom`: vineyard geometry, stored as `geo:json`.
+
+Example shape:
+
+```json
+{
+  "id": "<uuid>",
+  "type": "Vineyard",
+  "vineyard_id": { "type": "String", "value": "riseholme" },
+  "name": { "type": "String", "value": "Riseholme" },
+  "street_address": { "type": "String", "value": "..." },
+  "owner": { "type": "String", "value": "..." },
+  "geom": {
     "type": "geo:json",
-    "value": {
-        "type": "MultiPoint",
-        "coordinates": coordinates
-    }
+    "value": { "type": "MultiPoint", "coordinates": [] }
+  }
 }
 ```
 
-### Block
-A defined area within a vineyard containing one or more vine rows, with uniform properties like variety and spacing.
+## BlockArea
 
-```
-"id": str(uuid.uuid4()),
-"type": "Block",
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"user_defined_id": {
-    "value": user_defined_id,
-    "type": "String"
-},
-"name": {
-    "value": name,
-    "type": "String"
-},
-"row_spacing_m": {
-    "value": row_spacing_m,
-    "type": "Float"
-},
-"variety": {
-    "value": variety,
-    "type": "String"
-},
-"clone": {
-    "value": clone,
-    "type": "String"
-},
-"rootstock": {
-    "value": rootstock,
-    "type": "String"
-},
-"trelis_type": {
-    "value": trelis_type,
-    "type": "String"
-},
-"anchor_post_distance": {
-    "value": anchor_post_distance,
-    "type": "Float"
-},
-"under_vine_width": {
-    "value": under_vine_width,
-    "type": "Float"
-},
-"vine_spacing_m": {
-    "value": vine_spacing_m,
-    "type": "Float"
-},
-"date_start": {
-    "value": date_start,
-    "type": "DateTime"
-},
-"date_end": {
-    "value": date_end,
-    "type": "DateTime"
-},
-"geom": {
-    "type": "geo:json",
-    "value": {
-        "type": "MultiPoint",
-        "coordinates": coordinates
-    }
-}
-```
+`BlockArea` represents a zone block or management area. The view page labels this layer as `Zone Blocks`.
 
-### Vine Row
-A linear segment within a block representing a row of vines, including structural and planting characteristics.
+Important attributes:
 
-```
-"id": str(uuid.uuid4()),
-"type": "VineRow",
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"block_id": {
-    "value": block_id,
-    "type": "String"
-},
-"user_defined_id": {
-    "value": user_defined_id,
-    "type": "String"
-},
-"orientation": {
-   "value": orientation,
-   "type": "Float"
-},
-"category": {
-    "value": category,
-    "type": "String"
-},
-"class": {
-    "value": class_string,
-    "type": "String"
-},
-"vine_spacing": {
-    "value": vine_spacing,
-    "type": "Float"
-},
-"under_vine_width": {
-    "value": under_vine_width,
-    "type": "Float"
-},
-"anchor_post_distance": {
-    "value": anchor_post_distance,
-    "type": "Float"
-},
-"post_spacing": {
-    "value": post_spacing,
-    "type": "Float"
-},
-"variety_row": {
-    "value": variety,
-    "type": "String"
-},
-"clone": {
-    "value": clone,
-    "type": "String"
-},
-"rootstock": {
-    "value": rootstock,
-    "type": "String"
-},
-"trelis_type": {
-    "value": trelis_type,
-    "type": "String"
-},
-"pruning_style": {
-    "value": pruning_style,
-    "type": "String"
-},
-"fruiting_wire_height": {
-    "value": fruiting_wire_height,
-    "type": "String"
-},
-"pruning_wire_height": {
-    "value": pruning_wire_height,
-    "type": "String"
-},
-"geom": {
-    "type": "geo:json",
-    "value": {
-        "type": "LineString",
-        "coordinates": coordinates
-    }
-}
-```
+- `vineyard_id`
+- `user_defined_id`
+- `name`
+- `date_start`
+- `date_end`
+- `geom`
 
-### Vine
-An individual vine plant located along a vine row, with attributes such as variety, yield, and precise geolocation.
+## Block
 
-```
-"id": str(uuid.uuid4()),
-"type": "Vine",
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"vine_row_id": {
-    "value": vine_row_id,
-    "type": "String"
-},
-"user_defined_id": {
-    "value": user_defined_id,
-    "type": "String"
-},
-"variety": {
-    "value": variety,
-    "type": "String"
-},
-"clone": {
-    "value": clone,
-    "type": "String"
-},
-"rootstock": {
-    "value": rootstock,
-    "type": "String"
-},
-"grapes_number": {
-    "value": grapes_number,
-    "type": "Integer"
-},
-"grapes_yield": {
-    "value": grapes_yield,
-    "type": "Float"
-},
-"location": {
-    "type": "geo:json",
-    "value": {
-        "type": "Point",
-        "coordinates": coordinates
-    }
-}
-```
+`Block` represents a variety or planting block. The view page labels this layer as `Variety Blocks`.
 
-### Polygon
-A spatial area used to represent farm infrastructure or environmental features (e.g., buildings, wetlands) via a polygon geometry.
+Important attributes:
 
-```
-"id": str(uuid.uuid4()),
-"type": "polygon",
-"name": {
-    "value": name,
-    "type": "String"
-},
-"category": {
-    "value": category,
-    "type": "String"
-},
-"class": {
-    "value": class_string,
-    "type": "String"
-},
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"geom": {
-    "type": "geo:json",
-    "value": {
-        "type": "MultiPoint",
-        "coordinates": geom_coordinates
-    }
-}
-```
+- `vineyard_id`
+- `user_defined_id`
+- `name`
+- `row_spacing_m`
+- `variety`
+- `anchor_post_distance`
+- `under_vine_width`
+- `vine_spacing_m`
+- `date_start`
+- `date_end`
+- `geom`
 
-### Line
-A linear infrastructure element such as irrigation lines, drainage, or roads represented with line geometry.
+The web app uses block geometry and row data to calculate block area, row count, total row length, under-vine area, mid-row area, and vine count.
 
-```
-"id": str(uuid.uuid4()),
-"type": "line",
-"name": {
-    "value": name,
-    "type": "String"
-},
-"category": {
-    "value": category,
-    "type": "String"
-},
-"class": {
-    "value": class_string,
-    "type": "String"
-},
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"geom": {
-    "type": "geo:json",
-    "value": {
-        "type": "LineString",
-        "coordinates": coordinates
-    }
-}
-```
+## VineRow
 
-### Point
-A single geospatial point representing specific items like sensors, buildings, or utility endpoints within the vineyard.
+`VineRow` represents a row line in a vineyard.
 
-```
-"id": str(uuid.uuid4()),
-"type": "point",
-"name": {
-    "value": name,
-    "type": "String"
-},
-"category": {
-    "value": category,
-    "type": "String"
-},
-"class": {
-    "value": class_string,
-    "type": "String"
-},
-"vineyard_id": {
-    "value": vineyard_id,
-    "type": "String"
-},
-"location": {
-    "type": "geo:json",
-    "value": {
-        "type": "Point",
-        "coordinates": coordinates
-    }
-}
-```
+Important attributes:
 
-Polygon, line and point are for other farm infrastructure such as buildings, drainage ditches and storage tanks.
+- `vineyard_id`
+- `block_id`
+- `user_defined_id`
+- `orientation`
+- `category`
+- `class`
+- `vine_spacing`
+- `under_vine_width`
+- `anchor_post_distance`
+- `post_spacing`
+- `geom`
 
-### Photo
-A timestamped image linked to a specific vine, storing its URL and associated vineyard feature.
+The view page derives anchor posts, anchor lines, under-vine polygons, mid-row lines, mid-row areas, vine-row boundaries, and topological-map features from vine-row geometry and spacing attributes.
 
-```
-"id": str(uuid.uuid4()),
-"type": "Photo",
-"vine_id": {
-    "type": "String",
-    "value": vine_id
-},
-"photo_url": {
-    "type": "URL",
-    "value": photo_url
-},
-"vineyard_id": {
-    "type": "String",
-    "value": vineyard_name
-},
-"timestamp": {
-    "type": "DateTime",
-    "value": timestamp
-}
-```
+## Vine
 
-## Entity Attribute Classes and Categories
+`Vine` represents an individual vine point.
 
-Format
-```
-"Category": [
-    "Class_1",
-    "Class_2",
-    "Class_3"
-]
-```
+Important attributes:
 
-### Polygon
-A spatial area used to represent farm infrastructure or environmental features (e.g., buildings, wetlands) via a polygon geometry.
+- `vineyard_id`
+- `vine_row_id`
+- `user_defined_id`
+- `variety`
+- `clone`
+- `rootstock`
+- `location`
+- `grapes_number`
+- `grapes_yield`
 
-```
-"Building": [
-    "Building - Tasting room",
-    "Neighbouring Utilities – Schools, sports fields, residential etc",
-    "Winery building"
-],
-"Field feature": [
-    "Composting Area",
-    "Conservation area",
-    "Degraded area",
-    "Environmentally Sensitive Area",
-    "Eroded area",
-    "Evaporation Ponds",
-    "Native Vegetation",
-    "Pond",
-    "Seepage Pads",
-    "Threatened Species",
-    "Wetlands",
-    "Wildlife area",
-    "Runway"
-],
-"Hazardous items": [
-    "Mixing Area",
-    "No fly zones"
-],
-"Site": [
-    "Equipment Clean Down",
-    "Picnic area",
-    "Staff parking",
-    "Washdown area"
-]
-```
+`grapes_number` is used by the vine grape-number layer and historical query examples.
 
-### Line
-A linear infrastructure element such as irrigation lines, drainage, or roads represented with line geometry.
+## Photo
 
-```
-"Field feature": [
-    "Footpath",
-    "Natural waterways",
-    "Underground drainage line",
-    "Trackways"
-],
-"Hazardous items": [
-    "Disposal Trenches"
-],
-"Site": [
-    "Hard Track",
-    "On farm roads"
-],
-"Utilities": [
-    "Electricity cable - overhead",
-    "Electricity cable - underground",
-    "Gas line"
-],
-"Water": [
-    "Irrigation line",
-    "Irrigation line (depth)",
-    "Irrigation submain",
-    "Mains water",
-    "River"
-]
-```
+`Photo` links robot image or sensor files to vine entities.
 
-### Point
-A single geospatial point representing specific items like sensors, buildings, or utility endpoints within the vineyard.
+Important attributes:
 
-```
-"Building": [
-    "Building - Ageing",
-    "Building - Tasting room",
-    "Farm House",
-    "House",
-    "Site Office",
-    "Tasting room",
-    "Toilets",
-    "Winery building",
-    "Worker Accommodation",
-    "Workshop"
-],
-"Field feature": [
-    "Composting Area",
-    "Conservation area",
-    "Evaporation Ponds",
-    "Pond",
-    "Seepage Pads",
-    "Trees",
-    "Dam",
-    "Foot path stile",
-    "Rock pile",
-    "Underground drainage outlet"
-],
-"Hazardous items": [
-    "Chemical mixing area",
-    "Chemical storage",
-    "Controlled Waste",
-    "Discharge point",
-    "Fertiliser Storage",
-    "Fuel Storage",
-    "Mixing Area",
-    "Waste Collection point",
-    "Waste storage point"
-],
-"Site": [
-    "Fire evacuation point",
-    "Fire hydrant",
-    "First Aid kit location",
-    "Delivery points",
-    "Dip Sites",
-    "Equipment Clean Down",
-    "Exit point",
-    "Extraction point",
-    "Flushing Point",
-    "General parking",
-    "Ground Control Point",
-    "Loading area",
-    "Manhole",
-    "Picnic area",
-    "Pit",
-    "Septic Tank",
-    "Washdown area",
-    "Entrance",
-    "Temperature sensor point"
-],
-"Tech point location": [
-    "Temperature sensor point"
-],
-"Utilities": [
-    "Electric point - outside",
-    "Electricity pylon",
-    "Telegraph pole"
-],
-"Water": [
-    "Irrigation Controller",
-    "Irrigation Filter",
-    "Irrigation Pump",
-    "Irrigation Valve",
-    "Mains water meter",
-    "Pressure Main",
-    "Water storage",
-    "Water Tank",
-    "Water Tap"
-]
-```
+- `photo_id`
+- `user_defined_id`
+- `vine_id`
+- `timestamp`
+- `storage_url`
+
+`storage_url` should point to the object location in MinIO or another storage backend.
+
+## Infrastructure Features
+
+AGRIDS stores non-vineyard infrastructure as lowercase entity types:
+
+- `point`
+- `line`
+- `polygon`
+
+These are used for features such as buildings, tracks, drainage, storage tanks, or other map annotations.
+
+Common attributes:
+
+- `vineyard_id`
+- `user_defined_id`
+- `name`
+- `category`
+- `class`
+- `location` for points
+- `geom` for lines and polygons
+
+## GeoJSON Import Properties
+
+AGRIDS-style GeoJSON imported through `/import_geojson_file` expects each feature to include `properties.feature_type`.
+
+Supported values:
+
+- `point`
+- `line`
+- `polygon`
+- `row`
+- `block`
+
+MapVit GeoJSON imported through `/import_mapvit` expects `properties.type` with values such as:
+
+- `point`
+- `line`
+- `polygon`
+- `row`
+- `block`
+
+The import helpers map these values to Orion entities.
+
+## Naming and Type Notes
+
+| Area | Convention |
+| --- | --- |
+| Vineyard records | Use a stable, unique `vineyard_id` such as `riseholme` |
+| Core entity types | `Vineyard`, `BlockArea`, `Block`, `VineRow`, `Vine`, `Photo` |
+| Infrastructure entity types | Lowercase `point`, `line`, `polygon` |
+| AGRIDS GeoJSON import | Use `properties.feature_type` |
+| MapVit GeoJSON import | Use `properties.type` |
